@@ -49,21 +49,54 @@ for (const btn of document.querySelectorAll('[data-latency]')) {
   });
 }
 
-// 3. Platform deployment tabs (fnOS / Android / Windows)
-const platformTabs = [...document.querySelectorAll('[data-platform-tab]')];
-const platformPanels = [...document.querySelectorAll('[data-platform-panel]')];
-function selectPlatform(name) {
-  for (const tab of platformTabs) {
-    const active = tab.dataset.platformTab === name;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
+// 3. Real UI screenshot tabs (Overview / Configure / Settings)
+const screens = {
+  overview: {
+    src: 'assets/shot-overview.webp',
+    alt: 'Air2Mi 概览页：实时查看多台小爱音箱的同步播放状态与延迟',
+    caption: '概览 · 实时播放与延迟',
+  },
+  configure: {
+    src: 'assets/shot-configure.webp',
+    alt: 'Air2Mi 配置页：自动发现局域网小爱音箱、管理 AirPlay 接收器与试音',
+    caption: '配置 · 自动发现与测试音',
+  },
+  settings: {
+    src: 'assets/shot-settings.webp',
+    alt: 'Air2Mi 设置页：调节 150 / 250 / 350ms 延迟档位、音频增益与日志',
+    caption: '设置 · 延迟档位与日志',
+  },
+};
+const screenTabs = [...document.querySelectorAll('[data-screen]')];
+const screenPanel = document.querySelector('#screen-panel');
+const screenImage = document.querySelector('#screen-image');
+const screenCaptionTitle = document.querySelector('#screen-caption .screen-title');
+
+function selectScreen(tab, focus = false) {
+  const item = screens[tab.dataset.screen];
+  if (!item || !screenImage) return;
+  for (const t of screenTabs) {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
   }
-  for (const panel of platformPanels) {
-    panel.hidden = panel.dataset.platformPanel !== name;
-  }
+  screenImage.src = item.src;
+  screenImage.alt = item.alt;
+  if (screenCaptionTitle) screenCaptionTitle.textContent = item.caption;
+  if (screenPanel) screenPanel.setAttribute('aria-labelledby', tab.id);
+  if (focus) tab.focus();
 }
-for (const tab of platformTabs) {
-  tab.addEventListener('click', () => selectPlatform(tab.dataset.platformTab));
+for (const tab of screenTabs) {
+  tab.addEventListener('click', () => selectScreen(tab));
+  tab.addEventListener('keydown', (event) => {
+    const idx = screenTabs.indexOf(tab);
+    let next;
+    if (event.key === 'ArrowDown') next = (idx + 1) % screenTabs.length;
+    else if (event.key === 'ArrowUp') next = (idx - 1 + screenTabs.length) % screenTabs.length;
+    if (next === undefined) return;
+    event.preventDefault();
+    selectScreen(screenTabs[next], true);
+  });
 }
 
 // 4. Release metadata loader (dl/stable.json first, fallback to GitHub Releases API)

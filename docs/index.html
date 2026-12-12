@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f7">
   <title>Air2Mi — 让 Apple 隔空播放，直达全屋小爱音箱</title>
-  <meta name="description" content="Air2Mi 将 iPhone、iPad、Mac 的 AirPlay 2 音频低延迟桥接到局域网小米妙播音箱。支持飞牛 fnOS、Android、Windows 三端部署，多音箱同步播放、每台独立音量、自动读取米家真实名称。">
+  <meta name="description" content="Air2Mi 将 iPhone、iPad、Mac 的 AirPlay 2 音频低延迟桥接到局域网小米妙播音箱。支持飞牛 fnOS、Android、Windows 三端，多音箱同步播放、每台独立音量、自动读取米家真实名称。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Air2Mi">
   <meta property="og:title" content="Air2Mi — 让 Apple 隔空播放，直达全屋小爱音箱">
@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://youyoudezhuzhu.github.io/Air2Mi-Release/">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261212a">
-  <script src="assets/site.js?v=20261212a" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261212b">
+  <script src="assets/site.js?v=20261212b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -29,7 +29,7 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#features">特性</a>
-        <a href="#platforms">三端部署</a>
+        <a href="#screens">界面</a>
         <a href="#download">下载</a>
         <a href="#faq">常见问题</a>
       </nav>
@@ -57,7 +57,7 @@
             <svg aria-hidden="true"><use href="#i-download"/></svg>
             获取 Air2Mi
           </a>
-          <a class="quiet-link" href="#platforms">查看三端部署方式 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="quiet-link" href="#screens">查看实际界面 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="hero-facts" aria-label="产品亮点">
           <li><svg aria-hidden="true"><use href="#i-airplay"/></svg>原生 AirPlay 2</li>
@@ -188,9 +188,9 @@
 
           <article class="feature-card">
             <span class="feature-icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
-            <h3>单包一体，开箱即用</h3>
-            <p>不再拆分内核与应用层：飞牛 fnOS 单个 FPK、Android 单个 APK、Windows 便携 ZIP，全部内置原生接收器与编解码负载，无需 Docker 或复杂环境。</p>
-            <span class="feature-tag">零外部依赖 · 一键安装</span>
+            <h3>单包一体，三端通用</h3>
+            <p>不再拆分内核与应用层：飞牛 fnOS 单个 FPK、Android 单个 APK、Windows 便携 ZIP，全部内置原生接收器与编解码负载。</p>
+            <span class="feature-tag">fnOS · Android · Windows</span>
           </article>
 
           <article class="feature-card teal">
@@ -203,163 +203,45 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="platforms" aria-labelledby="platforms-title">
+    <section class="section section-alt" id="screens" aria-labelledby="screens-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-eyebrow">Three Platforms</span>
-          <h2 id="platforms-title">家里的 NAS、旧手机或电脑，<br>选一台常驻即可。</h2>
-          <p>Air2Mi 只需运行在局域网内的任意一台设备上，你的所有 iPhone、iPad 和 Mac 就能立刻在系统「隔空播放」里看到家里的小爱音箱。</p>
-        </div>
+        <div class="screens-layout">
+          <div class="screens-copy">
+            <span class="section-eyebrow">Real Interface</span>
+            <h2 id="screens-title">简洁直观，<br>全屋状态一目了然。</h2>
+            <p class="screens-desc">飞牛 fnOS、Android 与 Windows 共用同一套现代化管理控制台，打开即可查看多音箱播放状态、实时延迟与设备配置。</p>
 
-        <div class="platform-tabs" role="tablist" aria-label="选择运行平台">
-          <button class="platform-tab" type="button" role="tab" aria-selected="true" data-platform-tab="fnos">
-            <svg aria-hidden="true"><use href="#i-server"/></svg>
-            飞牛 fnOS（推荐常驻）
-          </button>
-          <button class="platform-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-platform-tab="android">
-            <svg aria-hidden="true"><use href="#i-phone"/></svg>
-            Android 手机 / 电视盒
-          </button>
-          <button class="platform-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-platform-tab="windows">
-            <svg aria-hidden="true"><use href="#i-laptop"/></svg>
-            Windows 电脑
-          </button>
-        </div>
-
-        <div class="platform-panel" data-platform-panel="fnos" role="tabpanel">
-          <div class="platform-copy">
-            <h3>飞牛 fnOS 原生应用（.fpk）</h3>
-            <p class="lead">直接通过飞牛应用中心「手动安装」部署，原生 Go 宿主 + 内置引擎一体化运行，无需 Docker、不占容器网络配置，24 小时静默守候全屋小爱。</p>
-            <ul class="platform-specs">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>内置 Web 管理控制台，一键扫描音箱、播放测试音、调整延迟与增益</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>原生 host 网络直通 mDNS 与 MiPlay 端口，零桥接转发损耗</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>开机自启、断线自动恢复，升级保留既有音箱配置</span></li>
-            </ul>
-            <div class="platform-actions">
-              <a class="button" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="fnos">
-                <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 fnOS 安装包 (.fpk)
-              </a>
-              <a class="quiet-link" href="#download">校验值与历史版本 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <div class="screen-tabs" role="tablist" aria-label="实际界面预览" aria-orientation="vertical">
+              <button class="screen-tab" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="screen-panel" data-screen="overview">
+                <span class="tab-icon"><svg aria-hidden="true"><use href="#i-radio"/></svg></span>
+                <span><strong>概览 · 实时播放与延迟</strong><small>查看同步中的音箱、实时音量与链路延迟</small></span>
+                <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="screen-tab" id="tab-configure" type="button" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1" data-screen="configure">
+                <span class="tab-icon"><svg aria-hidden="true"><use href="#i-speakers"/></svg></span>
+                <span><strong>配置 · 自动发现与测试音</strong><small>扫描局域网小爱音箱、一键启用与试音</small></span>
+                <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="screen-tab" id="tab-settings" type="button" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1" data-screen="settings">
+                <span class="tab-icon"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span>
+                <span><strong>设置 · 延迟档位与日志</strong><small>自由切换 150 / 250 / 350ms 延迟与增益</small></span>
+                <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
             </div>
           </div>
-          <div class="platform-steps">
-            <h4>3 步完成部署</h4>
-            <ol class="mini-steps">
-              <li><span class="num">1</span><span>在飞牛应用中心点击「手动安装」，上传 <code>.fpk</code> 安装包。</span></li>
-              <li><span class="num">2</span><span>打开桌面 Air2Mi 图标，点击「搜索并自动添加音箱」。</span></li>
-              <li><span class="num">3</span><span>在 iPhone 控制中心点开「隔空播放」，直接勾选房间小爱开播。</span></li>
-            </ol>
-            <div class="platform-meta">系统要求：飞牛 fnOS x86_64 · 与音箱同一局域网</div>
-          </div>
-        </div>
 
-        <div class="platform-panel" data-platform-panel="android" role="tabpanel" hidden>
-          <div class="platform-copy">
-            <h3>Android ARM64 原生应用（.apk）</h3>
-            <p class="lead">没有 NAS 也没关系——找一台闲置安卓手机、平板或电视盒插电连上 Wi-Fi，安装单个 APK 就能充当全屋 AirPlay 2 → 小米妙播桥接器。</p>
-            <ul class="platform-specs">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>单文件 APK 内置 Rust AirPlay 2 接收器与编码桥接，免 Root 安装</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>与飞牛端共用同一套现代化管理界面，手机端直接扫音箱、看状态</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>前台服务保活，息屏稳定运行不中断</span></li>
-            </ul>
-            <div class="platform-actions">
-              <a class="button" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="android">
-                <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 Android 版 (.apk)
-              </a>
-              <a class="quiet-link" href="#download">校验值与历史版本 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="screen-stage" id="screen-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+            <div class="browser-frame">
+              <div class="browser-chrome" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">Air2Mi 控制台</span>
+              </div>
+              <img id="screen-image" src="assets/shot-overview.webp" width="1240" height="820" alt="Air2Mi 概览页：实时查看多台小爱音箱的同步播放状态与延迟" loading="lazy">
             </div>
-          </div>
-          <div class="platform-steps">
-            <h4>3 步完成部署</h4>
-            <ol class="mini-steps">
-              <li><span class="num">1</span><span>下载并安装 ARM64 <code>.apk</code>，授予局域网与后台运行权限。</span></li>
-              <li><span class="num">2</span><span>打开 App 扫描局域网小爱音箱并启用对应 AirPlay 入口。</span></li>
-              <li><span class="num">3</span><span>用 iPhone / Mac 隔空播放连接，手机/电视盒可放一边息屏运行。</span></li>
-            </ol>
-            <div class="platform-meta">系统要求：Android 10+ · ARM64 (arm64-v8a) · 同一 Wi-Fi</div>
-          </div>
-        </div>
-
-        <div class="platform-panel" data-platform-panel="windows" role="tabpanel" hidden>
-          <div class="platform-copy">
-            <h3>Windows x64 便携版（.zip）</h3>
-            <p class="lead">适合书房主力 PC 或迷你主机：下载绿色压缩包，解压即运行，不写系统注册表、不装后台全家桶，浏览器打开本地管理页即可控制。</p>
-            <ul class="platform-specs">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>内置签名版接收器与运行环境，无需手动安装 Python 或 FFmpeg</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>自动放行本地监听端口，支持多网卡环境下指定局域网绑定地址</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>同样具备完整的测试音、实时日志与延迟档位调节</span></li>
-            </ul>
-            <div class="platform-actions">
-              <a class="button" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="windows">
-                <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 Windows 便携版 (.zip)
-              </a>
-              <a class="quiet-link" href="#download">校验值与历史版本 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-          <div class="platform-steps">
-            <h4>3 步完成部署</h4>
-            <ol class="mini-steps">
-              <li><span class="num">1</span><span>下载并解压 <code>.zip</code> 到任意目录，运行启动程序。</span></li>
-              <li><span class="num">2</span><span>Windows 防火墙弹窗时勾选允许「专用网络」访问。</span></li>
-              <li><span class="num">3</span><span>在管理页扫描添加小爱音箱，iPhone / Mac 即可搜索隔空播放。</span></li>
-            </ol>
-            <div class="platform-meta">系统要求：Windows 10 / 11 x64 · 与音箱同一局域网</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-eyebrow">How It Works</span>
-          <h2 id="how-title">三步连上，<br>以后就像原生设备一样用。</h2>
-          <p>日常听歌看剧时完全不需要再打开 Air2Mi 管理页，直接用苹果系统自带的隔空播放菜单即可。</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="step-number">01</span>
-            <h3>部署到局域网设备</h3>
-            <p>在飞牛 fnOS、闲置安卓机或 Windows 电脑上任选其一安装 Air2Mi，确保设备和小爱音箱在同一个路由器局域网下。</p>
-          </li>
-          <li>
-            <span class="step-number">02</span>
-            <h3>一键扫描小爱音箱</h3>
-            <p>点击搜索设备，Air2Mi 会自动发现支持小米妙播的音箱并读取米家里的真实名称，顺手播放测试音确认无误。</p>
-          </li>
-          <li>
-            <span class="step-number">03</span>
-            <h3>打开隔空播放开听</h3>
-            <p>在 iPhone、iPad 或 Mac 上打开网易云、Apple Music 或哔哩哔哩，点隔空播放勾选任意一台或多台音箱即可同步发声。</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-alt" aria-labelledby="model-title">
-      <div class="container">
-        <div class="model-panel">
-          <div>
-            <h2 id="model-title">统一开源架构，<br>透明可查，安心自驻。</h2>
-            <p>Air2Mi 已将底层音频内核与应用层完全整合为单一架构：没有云端激活劫持，没有黑盒验证，所有音频数据严格留在你的家庭内网。</p>
-            <ul class="model-list">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>官方提供三端预编译成品包（FPK / APK / ZIP）直接下载</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>每个版本均附带 SHA-256 校验值与清晰更新日志</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>纯局域网通信，不收集听歌记录、设备清单或账号信息</li>
-            </ul>
-          </div>
-          <div class="model-card">
-            <span class="model-card-label">AIR2MI ARCHITECTURE</span>
-            <strong>一体化音频桥接</strong>
-            <div class="model-rows">
-              <div><span>输入协议</span><span>Apple AirPlay 2</span></div>
-              <div><span>输出协议</span><span>小米妙播 (MiPlay)</span></div>
-              <div><span>同步机制</span><span>共享 River 时间轴</span></div>
-              <div><span>支持宿主</span><span>fnOS · Android · Windows</span></div>
-            </div>
+            <p class="screen-caption" id="screen-caption">
+              <span class="screen-title">概览 · 实时播放与延迟</span>
+              <span class="screen-badge">实际界面截图</span>
+            </p>
           </div>
         </div>
       </div>
@@ -371,9 +253,9 @@
           <div class="download-head">
             <div>
               <h2 id="download-title">下载 Air2Mi</h2>
-              <p>选择你准备常驻运行的设备平台，所有端均内置完整引擎。</p>
+              <p>选择对应平台的安装包，全部内置完整音频引擎与管理界面。</p>
             </div>
-            <span class="version-chip"><svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-bolt"/></svg><span data-version>获取最新版本中…</span></span>
+            <span class="version-chip"><svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-bolt"/></svg><span data-version>最新稳定版</span></span>
           </div>
 
           <div class="download-grid">
@@ -382,11 +264,11 @@
                 <span class="dl-card-title"><svg aria-hidden="true"><use href="#i-server"/></svg>飞牛 fnOS</span>
                 <span class="dl-ext">.fpk</span>
               </div>
-              <p>原生飞牛 NAS 安装包，内置引擎与 Web 控制台，推荐家庭 24 小时常驻。</p>
-              <div class="dl-meta-line" data-dl-meta="fnos">linux/x86_64 · 飞牛应用中心手动安装</div>
+              <p>飞牛 NAS 原生安装包，内置引擎与 Web 控制台，适合家庭 24 小时常驻。</p>
+              <div class="dl-meta-line" data-dl-meta="fnos">linux / x86_64</div>
               <a class="button dl-btn" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="fnos">
                 <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 fnOS 版
+                下载 fnOS 版 (.fpk)
               </a>
             </article>
 
@@ -395,11 +277,11 @@
                 <span class="dl-card-title"><svg aria-hidden="true"><use href="#i-phone"/></svg>Android</span>
                 <span class="dl-ext">.apk</span>
               </div>
-              <p>单包内置引擎，闲置安卓手机、平板或电视盒均可直接变身 AirPlay 2 桥接器。</p>
-              <div class="dl-meta-line" data-dl-meta="android">Android 10+ · arm64-v8a</div>
+              <p>单文件内置引擎，支持 Android 10 及以上 ARM64 手机、平板与电视盒。</p>
+              <div class="dl-meta-line" data-dl-meta="android">Android 10+ / arm64-v8a</div>
               <a class="button dl-btn" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="android">
                 <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 Android 版
+                下载 Android 版 (.apk)
               </a>
             </article>
 
@@ -408,11 +290,11 @@
                 <span class="dl-card-title"><svg aria-hidden="true"><use href="#i-laptop"/></svg>Windows</span>
                 <span class="dl-ext">.zip</span>
               </div>
-              <p>绿色便携包，解压即跑，适合电脑或迷你主机日常使用。</p>
-              <div class="dl-meta-line" data-dl-meta="windows">Windows 10/11 · x64 便携包</div>
+              <p>Windows x64 绿色便携包，内置接收器与运行环境。</p>
+              <div class="dl-meta-line" data-dl-meta="windows">Windows 10/11 / x64</div>
               <a class="button dl-btn" href="https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/latest" data-dl="windows">
                 <svg aria-hidden="true"><use href="#i-download"/></svg>
-                下载 Windows 版
+                下载 Windows 版 (.zip)
               </a>
             </article>
           </div>
@@ -455,15 +337,11 @@
           </details>
           <details>
             <summary>Air2Mi 和 PushMi（推米）有什么区别？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>两者是互补关系：<strong>Air2Mi</strong> 面向苹果生态（iPhone / iPad / Mac），把系统原生「隔空播放 AirPlay 2」桥接到小爱音箱，适合常驻在飞牛 NAS / 旧安卓机 / PC 上；<strong>PushMi 推米</strong> 面向安卓手机本机音频抓取直推小爱音箱。</p>
+            <p>两者是互补关系：<strong>Air2Mi</strong> 面向苹果生态（iPhone / iPad / Mac），把系统原生「隔空播放 AirPlay 2」桥接到小爱音箱；<strong>PushMi 推米</strong> 面向安卓手机本机音频抓取直推小爱音箱。</p>
           </details>
           <details>
             <summary>刷 B 站或看视频时，声音和画面同步吗？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>支持。在管理页面的设置里可以选择 150ms / 250ms / 350ms 延迟档位。默认 250ms 档位兼顾秒播与稳定，网络环境好时选 150ms 档位追剧、刷 B 站几乎察觉不到延迟，暂停与拖动进度也不会出现旧音频残留。</p>
-          </details>
-          <details>
-            <summary>为什么扫描不到音箱，或 iPhone 搜不到隔空播放？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>请确认运行 Air2Mi 的设备、小爱音箱与 iPhone 处于同一个局域网网段，且路由器未开启「AP 隔离 / 访客网络隔离」或拦截 mDNS（UDP 5353）组播。在多网卡 NAS / PC 上，请在设置中确认已绑定到局域网 IPv4 地址。</p>
+            <p>支持。在设置里可以选择 150ms / 250ms / 350ms 延迟档位。默认 250ms 档位兼顾秒播与稳定，网络环境好时选 150ms 档位追剧、刷 B 站几乎察觉不到延迟，暂停与拖动进度也不会出现旧音频残留。</p>
           </details>
           <details>
             <summary>多台音箱同时播放时，可以单独调某一台的音量吗？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
