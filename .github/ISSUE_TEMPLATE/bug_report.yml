@@ -1,0 +1,38 @@
+name: 问题反馈
+description: 反馈 Air2Mi 在飞牛 fnOS、Android 或 Windows 上的使用问题
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行平台
+      options:
+        - 飞牛 fnOS (.fpk)
+        - Android (.apk)
+        - Windows (.zip)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Air2Mi 版本号
+      placeholder: 例如 v0.0.4
+    validations:
+      required: true
+  - type: input
+    id: speakers
+    attributes:
+      label: 小爱音箱型号与数量
+      placeholder: 例如 2 台 LX06 + 1 台 OH2P
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请描述具体现象（如首播延迟、暂停/切歌异常、某型号无法发现等）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（可选）
+      placeholder: 可从 Web 管理页「复制日志」粘贴

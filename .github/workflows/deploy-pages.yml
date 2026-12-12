@@ -1,0 +1,128 @@
+name: Deploy Air2Mi Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/deploy-pages.yml'
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync latest stable and test release metadata into docs/dl
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          out = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/releases?per_page=30"],
+              text=True,
+          )
+          releases = [r for r in json.loads(out) if not r.get("draft")]
+
+          def pick(prerelease: bool):
+              for r in releases:
+                  if bool(r.get("prerelease")) == prerelease:
+                      return r
+              return None
+
+          def parse_sums(rel):
+              sums = {}
+              for a in rel.get("assets", []):
+                  name = (a.get("name") or "").lower()
+                  if "sha256" in name:
+                      try:
+                          txt = subprocess.check_output(
+                              ["gh", "release", "download", rel["tag_name"], "--repo", repo, "--pattern", a["name"], "-O", "-"],
+                              text=True,
+                          )
+                          for line in txt.splitlines():
+                              m = re.match(r"^\s*([a-fA-F0-9]{64})\s+\*?(.+?)\s*$", line)
+                              if m:
+                                  sums[Path(m.group(2)).name] = m.group(1).lower()
+                      except Exception:
+                          pass
+              return sums
+
+          def build_manifest(channel: str, rel):
+              if not rel:
+                  return {
+                      "schema_version": 1,
+                      "channel": channel,
+                      "published": False,
+                      "version_name": "",
+                      "published_at": "",
+                      "release_notes": "",
+                      "assets": {},
+                  }
+              sums = parse_sums(rel)
+              assets = {}
+              for a in rel.get("assets", []):
+                  name = a.get("name") or ""
+                  url = a.get("browser_download_url") or ""
+                  if not url:
+                      continue
+                  low = name.lower()
+                  entry = {"name": name, "url": url, "size": a.get("size", 0)}
+                  if name in sums:
+                      entry["sha256"] = sums[name]
+                  if low.endswith(".fpk") and "fnos" not in assets:
+                      assets["fnos"] = entry
+                  elif low.endswith(".apk") and "android" not in assets:
+                      assets["android"] = entry
+                  elif low.endswith(".zip") and "win" in low and "windows" not in assets:
+                      assets["windows"] = entry
+                  elif low.endswith(".zip") and "windows" not in assets:
+                      assets["windows"] = entry
+              tag = (rel.get("tag_name") or "").lstrip("vV")
+              return {
+                  "schema_version": 1,
+                  "channel": channel,
+                  "published": True,
+                  "version_name": tag,
+                  "tag_name": rel.get("tag_name") or "",
+                  "published_at": rel.get("published_at") or "",
+                  "release_notes": (rel.get("body") or "").strip(),
+                  "assets": assets,
+              }
+
+          dl_dir = Path("docs/dl")
+          dl_dir.mkdir(parents=True, exist_ok=True)
+          for ch, is_pre in (("stable", False), ("test", True)):
+              manifest = build_manifest(ch, pick(is_pre))
+              (dl_dir / f"{ch}.json").write_text(
+                  json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+          PY
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
