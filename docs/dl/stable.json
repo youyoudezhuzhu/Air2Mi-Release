@@ -1,9 +1,33 @@
 {
   "schema_version": 1,
   "channel": "stable",
-  "published": false,
-  "version_name": "",
-  "published_at": "",
-  "release_notes": "",
-  "assets": {}
+  "published": true,
+  "version_name": "0.0.5",
+  "tag_name": "v0.0.5",
+  "published_at": "2026-12-13T09:43:51Z",
+  "mirror": "gitee",
+  "release_notes": "Air2Mi 0.0.5 正式版\n\n### 主要更新\n- **性能与稳定性优化**\n  - 优化安卓多音箱并发播放调度与大核线程分配，解决 3–4 台音箱同步播放卡顿问题。\n  - 优化安卓熄屏后系统迁移 cpuset 导致的线程绑核失效问题，熄屏多音箱持续稳定流畅。\n  - 优化音频通道缓冲、PCM 批处理与日志输出，降低多音箱并发开销，三端同步受益。\n  - 加快播放中新增/移除音箱的响应速度。\n  - 优化 CRC32/AES/解析热路径，防止播放期间误插静音导致偶发顿挫。\n  - 单音箱会话异常退出改为局部恢复，不再连带重启全部 AirPlay 接收器。\n- **Windows 桌面体验升级**\n  - 新增原生内置窗口界面，不再弹出浏览器。\n  - 关闭窗口自动隐藏至右下角系统托盘，支持左键恢复、右键打开或彻底退出并清理后台进程。\n  - 修复空闲态误报“未运行”及点击启动无响应的问题。\n- **界面与诊断改进**\n  - 精简延迟详情弹窗，移除恒为 0 的「AirPlay 端」行，展示 `链路缓冲 + 预留池 + 音箱反馈`。\n  - 安卓诊断包新增 `test-tone` 测试音日志，便于定位连接问题。\n  - 更新飞牛应用中心「应用介绍」，说明纯本地运行、音频流自由切换与原生妙播多音箱同步特性。",
+  "assets": {
+    "fnos": {
+      "name": "Air2Mi-0.0.5-fnos-x86.fpk",
+      "url": "https://gitee.com/youyoudezhuzhu/air2mi-release/releases/download/v0.0.5/Air2Mi-0.0.5-fnos-x86.fpk",
+      "url_alt": "https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/download/v0.0.5/Air2Mi-0.0.5-fnos-x86.fpk",
+      "size": 40520069,
+      "sha256": "929d401699cfda233f96c61af3989fe5946b661d3dcf8b502fab628d1b6e1c81"
+    },
+    "android": {
+      "name": "Air2Mi-0.0.5-android-arm64.apk",
+      "url": "https://gitee.com/youyoudezhuzhu/air2mi-release/releases/download/v0.0.5/Air2Mi-0.0.5-android-arm64.apk",
+      "url_alt": "https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/download/v0.0.5/Air2Mi-0.0.5-android-arm64.apk",
+      "size": 49044522,
+      "sha256": "b7de4b131c7b1525ffd03de9ebb32136375106c5d8c953049ddaeca6dcd8128e"
+    },
+    "windows": {
+      "name": "Air2Mi-0.0.5-windows-x64.zip",
+      "url": "https://gitee.com/youyoudezhuzhu/air2mi-release/releases/download/v0.0.5/Air2Mi-0.0.5-windows-x64.zip",
+      "url_alt": "https://github.com/youyoudezhuzhu/Air2Mi-Release/releases/download/v0.0.5/Air2Mi-0.0.5-windows-x64.zip",
+      "size": 25110321,
+      "sha256": "a423bfc9f965ce5f090aa94a06ea7580dbd7cf213f5178545433f05f1ead3343"
+    }
+  }
 }

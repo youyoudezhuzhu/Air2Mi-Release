@@ -38,11 +38,23 @@ jobs:
           from pathlib import Path
 
           repo = os.environ["REPO"]
+          gitee_repo = "youyoudezhuzhu/air2mi-release"
           out = subprocess.check_output(
               ["gh", "api", f"repos/{repo}/releases?per_page=30"],
               text=True,
           )
           releases = [r for r in json.loads(out) if not r.get("draft")]
+
+          gitee_manifest = {}
+          try:
+              import urllib.request
+              with urllib.request.urlopen(
+                  f"https://gitee.com/{gitee_repo}/raw/master/updates/stable.json",
+                  timeout=15,
+              ) as resp:
+                  gitee_manifest = json.loads(resp.read().decode("utf-8"))
+          except Exception:
+              gitee_manifest = {}
 
           def pick(prerelease: bool):
               for r in releases:
@@ -80,31 +92,46 @@ jobs:
                       "assets": {},
                   }
               sums = parse_sums(rel)
+              rel_tag = rel.get("tag_name") or ""
+              use_gitee = (
+                  channel == "stable"
+                  and gitee_manifest.get("tag_name") == rel_tag
+              )
+              gitee_assets = gitee_manifest.get("assets", {}) if use_gitee else {}
               assets = {}
               for a in rel.get("assets", []):
                   name = a.get("name") or ""
-                  url = a.get("browser_download_url") or ""
-                  if not url:
+                  gh_url = a.get("browser_download_url") or ""
+                  if not gh_url:
                       continue
                   low = name.lower()
-                  entry = {"name": name, "url": url, "size": a.get("size", 0)}
+                  key = None
+                  if low.endswith(".fpk") and "fnos" not in assets:
+                      key = "fnos"
+                  elif low.endswith(".apk") and "android" not in assets:
+                      key = "android"
+                  elif low.endswith(".zip") and "win" in low and "windows" not in assets:
+                      key = "windows"
+                  elif low.endswith(".zip") and "windows" not in assets:
+                      key = "windows"
+                  if not key:
+                      continue
+                  entry = {"name": name, "url": gh_url, "size": a.get("size", 0)}
                   if name in sums:
                       entry["sha256"] = sums[name]
-                  if low.endswith(".fpk") and "fnos" not in assets:
-                      assets["fnos"] = entry
-                  elif low.endswith(".apk") and "android" not in assets:
-                      assets["android"] = entry
-                  elif low.endswith(".zip") and "win" in low and "windows" not in assets:
-                      assets["windows"] = entry
-                  elif low.endswith(".zip") and "windows" not in assets:
-                      assets["windows"] = entry
-              tag = (rel.get("tag_name") or "").lstrip("vV")
+                  g_entry = gitee_assets.get(key)
+                  if g_entry and g_entry.get("url") and g_entry.get("name") == name:
+                      if not entry.get("sha256") or g_entry.get("sha256") == entry.get("sha256"):
+                          entry["url"] = g_entry["url"]
+                          entry["url_alt"] = gh_url
+                  assets[key] = entry
+              tag = rel_tag.lstrip("vV")
               return {
                   "schema_version": 1,
                   "channel": channel,
                   "published": True,
                   "version_name": tag,
-                  "tag_name": rel.get("tag_name") or "",
+                  "tag_name": rel_tag,
                   "published_at": rel.get("published_at") or "",
                   "release_notes": (rel.get("body") or "").strip(),
                   "assets": assets,

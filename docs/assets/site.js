@@ -1,6 +1,8 @@
 'use strict';
 
 const REPO = 'youyoudezhuzhu/Air2Mi-Release';
+const GITEE_REPO = 'youyoudezhuzhu/air2mi-release';
+const GITEE_RELEASES_URL = `https://gitee.com/${GITEE_REPO}/releases`;
 const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
 
@@ -123,6 +125,10 @@ function applyRelease(info) {
     document.querySelectorAll(`[data-dl="${key}"]`).forEach((a) => {
       if (item && item.url) a.href = item.url;
     });
+    document.querySelectorAll(`[data-dl-alt="${key}"]`).forEach((a) => {
+      const alt = item?.url_alt || (item?.url && item.url.includes('github.com') ? item.url : '');
+      if (alt) a.href = alt;
+    });
     const meta = document.querySelector(`[data-dl-meta="${key}"]`);
     if (meta && item) {
       const parts = [item.name, formatSize(item.size)].filter(Boolean);
@@ -212,12 +218,48 @@ copyChecksumBtn?.addEventListener('click', async () => {
 const releaseListEl = document.querySelector('#release-list');
 async function loadAllReleases() {
   if (!releaseListEl) return;
+  let giteeLatest = null;
+  try {
+    const mRes = await fetch('../dl/stable.json', { cache: 'no-cache' });
+    if (mRes.ok) {
+      const mData = await mRes.json();
+      if (mData?.published && mData?.tag_name) giteeLatest = mData;
+    }
+  } catch { /* ignore */ }
+
+  const renderLatestFromManifest = () => {
+    if (!giteeLatest) return false;
+    const dateStr = giteeLatest.published_at ? new Date(giteeLatest.published_at).toLocaleDateString('zh-CN') : '';
+    const assetsHtml = ['fnos', 'android', 'windows'].map((key) => {
+      const a = giteeLatest.assets?.[key];
+      if (!a?.url) return '';
+      return `<a class="asset-link" href="${a.url}"><span>${a.name}（Gitee 高速）</span><small>${formatSize(a.size)}</small></a>` +
+        (a.url_alt ? `<a class="asset-link" href="${a.url_alt}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
+    }).join('');
+    releaseListEl.innerHTML = `
+      <article class="release-item">
+        <div class="release-item-head">
+          <h2>Air2Mi ${giteeLatest.version_name}</h2>
+          <div style="display:flex;align-items:center;gap:10px"><span class="badge badge-stable">最新稳定版</span><small style="color:var(--muted)">${dateStr}</small></div>
+        </div>
+        ${giteeLatest.release_notes ? `<pre style="margin:14px 0 0;font:13.5px/1.75 var(--sans);white-space:pre-wrap;color:var(--muted)">${giteeLatest.release_notes.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</pre>` : ''}
+        <div class="release-assets">${assetsHtml}</div>
+      </article>
+    `;
+    return true;
+  };
+
+  // Render local manifest immediately (fast for mainland China users)
+  renderLatestFromManifest();
+
   try {
     const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error('API unavailable');
     const releases = (await res.json()).filter((r) => !r.draft);
     if (releases.length === 0) {
-      releaseListEl.innerHTML = `<div class="release-item"><div class="release-item-head"><h2>暂未发布正式安装包</h2></div><p style="margin-top:10px;color:var(--muted)">第一个版本发布后会自动展示在这里，你也可以直接前往 <a href="${RELEASES_URL}" style="color:var(--blue-deep);font-weight:600">GitHub Releases</a> 查看。</p></div>`;
+      if (!giteeLatest) {
+        releaseListEl.innerHTML = `<div class="release-item"><div class="release-item-head"><h2>暂未发布正式安装包</h2></div><p style="margin-top:10px;color:var(--muted)">第一个版本发布后会自动展示在这里，你也可以直接前往 <a href="${RELEASES_URL}" style="color:var(--blue-deep);font-weight:600">GitHub Releases</a> 查看。</p></div>`;
+      }
       return;
     }
     releaseListEl.innerHTML = '';
@@ -228,9 +270,21 @@ async function loadAllReleases() {
       const badge = rel.prerelease
         ? '<span class="badge badge-pre">测试版</span>'
         : '<span class="badge badge-stable">稳定版</span>';
-      const assetsHtml = (rel.assets || []).map((a) => (
-        `<a class="asset-link" href="${a.browser_download_url}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>`
-      )).join('');
+      const isGiteeLatest = giteeLatest && rel.tag_name === giteeLatest.tag_name;
+      const giteeByName = {};
+      if (isGiteeLatest) {
+        for (const key of ['fnos', 'android', 'windows']) {
+          const item = giteeLatest.assets?.[key];
+          if (item?.name && item?.url) giteeByName[item.name] = item.url;
+        }
+      }
+      const assetsHtml = (rel.assets || []).map((a) => {
+        const gUrl = giteeByName[a.name];
+        const primaryUrl = gUrl || a.browser_download_url;
+        const primaryLabel = gUrl ? `${a.name}（Gitee 高速）` : a.name;
+        return `<a class="asset-link" href="${primaryUrl}"><span>${primaryLabel}</span><small>${formatSize(a.size)}</small></a>` +
+          (gUrl ? `<a class="asset-link" href="${a.browser_download_url}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
+      }).join('');
       card.innerHTML = `
         <div class="release-item-head">
           <h2>${rel.name || rel.tag_name}</h2>
@@ -242,7 +296,9 @@ async function loadAllReleases() {
       releaseListEl.appendChild(card);
     }
   } catch {
-    releaseListEl.innerHTML = `<div class="release-item"><p style="color:var(--muted)">无法读取实时版本列表，请直接前往 <a href="${RELEASES_URL}" style="color:var(--blue-deep);font-weight:600">GitHub Releases</a> 下载。</p></div>`;
+    if (!renderLatestFromManifest()) {
+      releaseListEl.innerHTML = `<div class="release-item"><p style="color:var(--muted)">无法读取实时版本列表，请直接前往 <a href="${GITEE_RELEASES_URL}" style="color:var(--blue-deep);font-weight:600">Gitee Releases</a> 或 <a href="${RELEASES_URL}" style="color:var(--blue-deep);font-weight:600">GitHub Releases</a> 下载。</p></div>`;
+    }
   }
 }
 
