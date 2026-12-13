@@ -54,17 +54,17 @@ for (const btn of document.querySelectorAll('[data-latency]')) {
 // 3. Real UI screenshot tabs (Overview / Configure / Settings)
 const screens = {
   overview: {
-    src: 'assets/shot-overview.webp',
+    src: 'assets/shot-overview.webp?v=20261213b',
     alt: 'Air2Mi 概览页：实时查看多台小爱音箱的同步播放状态与延迟',
     caption: '概览 · 实时播放与延迟',
   },
   configure: {
-    src: 'assets/shot-configure.webp',
+    src: 'assets/shot-configure.webp?v=20261213b',
     alt: 'Air2Mi 配置页：自动发现局域网小爱音箱、管理 AirPlay 接收器与试音',
     caption: '配置 · 自动发现与测试音',
   },
   settings: {
-    src: 'assets/shot-settings.webp',
+    src: 'assets/shot-settings.webp?v=20261213b',
     alt: 'Air2Mi 设置页：调节 150 / 250 / 350ms 延迟档位、音频增益与日志',
     caption: '设置 · 延迟档位与日志',
   },
@@ -233,7 +233,7 @@ async function loadAllReleases() {
     const assetsHtml = ['fnos', 'android', 'windows'].map((key) => {
       const a = giteeLatest.assets?.[key];
       if (!a?.url) return '';
-      return `<a class="asset-link" href="${a.url}"><span>${a.name}（Gitee 高速）</span><small>${formatSize(a.size)}</small></a>` +
+      return `<a class="asset-link" href="${a.url}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>` +
         (a.url_alt ? `<a class="asset-link" href="${a.url_alt}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
     }).join('');
     releaseListEl.innerHTML = `
@@ -281,7 +281,7 @@ async function loadAllReleases() {
       const assetsHtml = (rel.assets || []).map((a) => {
         const gUrl = giteeByName[a.name];
         const primaryUrl = gUrl || a.browser_download_url;
-        const primaryLabel = gUrl ? `${a.name}（Gitee 高速）` : a.name;
+        const primaryLabel = a.name;
         return `<a class="asset-link" href="${primaryUrl}"><span>${primaryLabel}</span><small>${formatSize(a.size)}</small></a>` +
           (gUrl ? `<a class="asset-link" href="${a.browser_download_url}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
       }).join('');
