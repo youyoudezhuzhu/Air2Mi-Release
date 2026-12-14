@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Docker 部署指南 — Air2Mi</title>
+  <meta name="description" content="Air2Mi Docker（amd64 / arm64）部署教程：包含 Docker CLI 与 Docker Compose 一键复制配置、host 网络模式、多网卡绑定与常见问题。">
+  <link rel="canonical" href="https://air2mi.yiling.win/docker/">
+  <link rel="icon" href="../assets/icon.png?v=20261213b">
+  <link rel="stylesheet" href="../assets/site.css?v=20261214a">
+  <style>
+    .guide-grid { display: grid; gap: 18px; margin-bottom: 36px; }
+    .guide-card {
+      background: #fff;
+      border: 1px solid var(--line, #e2e8f0);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
+    }
+    .guide-card h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; }
+    .guide-card p { margin: 0 0 14px; color: var(--muted, #526071); line-height: 1.65; }
+    .code-wrap { position: relative; margin-top: 12px; }
+    .code-block {
+      margin: 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .code-copy {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(30, 41, 59, .9);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .code-copy:hover { background: #334155; }
+    .env-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    .env-table th, .env-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line, #e2e8f0);
+      vertical-align: top;
+    }
+    .env-table th { color: var(--muted, #526071); font-weight: 600; }
+    .env-table code, .guide-card p code, .guide-card li code {
+      background: #eef2f6;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .guide-list { margin: 10px 0 0; padding-left: 20px; color: var(--muted, #526071); line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../" aria-label="返回 Air2Mi 首页">
+        <img src="../assets/icon.png?v=20261213b" width="40" height="40" alt="">
+        <span class="brand-name">Air2Mi <small>Docker 部署</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-pill-link" href="../">返回首页</a>
+        <a class="nav-pill-link" href="../downloads/">版本列表</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>Docker 部署指南</h1>
+      <p>镜像支持 <code>linux/amd64</code> 与 <code>linux/arm64</code> 双架构，内置完整音频引擎、mDNS 发现与 Web 管理控制台。部署时<strong>必须使用 <code>--network host</code> 网络模式</strong>，否则无法进行 AirPlay 广播与小米音箱局域网发现。</p>
+    </section>
+
+    <section class="guide-grid">
+      <article class="guide-card">
+        <h2>方式一：Docker CLI 一键部署</h2>
+        <p>稳定版使用 <code>:latest</code> 标签，想尝鲜测试版可改为 <code>:beta</code>。启动后打开 <code>http://宿主机IP:8688</code> 即可管理。</p>
+        <div class="code-wrap">
+          <button class="code-copy" type="button" data-copy="cli-code">复制命令</button>
+          <pre class="code-block" id="cli-code">docker run -d \
+  --name air2mi \
+  --network host \
+  --restart unless-stopped \
+  -v /opt/air2mi/data:/data \
+  -e TZ=Asia/Shanghai \
+  -e AIR2MI_LISTEN=0.0.0.0:8688 \
+  -e AIR2MI_MDNS=auto \
+  -e AIR2MI_AUTO_START=true \
+  youyoudezhuzhu/air2mi-release:latest</pre>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <h2>方式二：Docker Compose 部署</h2>
+        <p>将下面内容保存为 <code>docker-compose.yml</code>，然后在同目录执行 <code>docker compose up -d</code> 即可启动。</p>
+        <div class="code-wrap">
+          <button class="code-copy" type="button" data-copy="compose-code">复制 YAML</button>
+          <pre class="code-block" id="compose-code">services:
+  air2mi:
+    # 稳定版使用 :latest，测试版可改为 :beta
+    image: youyoudezhuzhu/air2mi-release:latest
+    container_name: air2mi
+    # 必须使用 host 网络模式，否则无法收发局域网 mDNS 组播
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      # 持久化保存设备身份、音箱配置、授权信息与日志
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      # Web 管理面板监听地址与端口（默认 8688）
+      - AIR2MI_LISTEN=0.0.0.0:8688
+      # auto（无 Avahi 时自动用内置 zeroconf）/ zeroconf / avahi
+      - AIR2MI_MDNS=auto
+      # 启动容器时自动拉起音频引擎
+      - AIR2MI_AUTO_START=true
+      # 可选：多网卡 / 主路由 / VPN 环境下手动指定局域网网卡 IPv4（兼容 AIR2MI_BIND_IP）
+      # - AIR2MI_BIND=192.168.8.1
+      # 可选：非信任网络下可设置 API 访问密钥（X-Air2Mi-Host-Key）
+      # - AIR2MI_ACCESS_TOKEN=</pre>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <h2>常用环境变量</h2>
+        <table class="env-table">
+          <thead>
+            <tr>
+              <th style="width:220px">变量</th>
+              <th style="width:150px">默认值</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>AIR2MI_LISTEN</code></td>
+              <td><code>0.0.0.0:8688</code></td>
+              <td>Web 管理面板监听地址与端口；若指定为具体 LAN IP，健康检查与未指定绑定时的回退地址也会跟随该 IP。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_BIND</code></td>
+              <td>自动探测</td>
+              <td>多网卡 / 软路由 / VPN 环境下手动指定局域网 IPv4（兼容别名 <code>AIR2MI_BIND_IP</code>）。也可直接在管理页「设置 → 网络绑定」中切换。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_MDNS</code></td>
+              <td><code>auto</code></td>
+              <td><code>auto</code>（未挂载 Avahi 时自动使用内置 zeroconf）/ <code>zeroconf</code> / <code>avahi</code>。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_AUTO_START</code></td>
+              <td><code>true</code></td>
+              <td>容器启动时是否自动拉起音频引擎。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_DATA</code></td>
+              <td><code>/data</code></td>
+              <td>持久化数据目录（身份、配置、授权、日志）。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_BASE_PATH</code></td>
+              <td>空</td>
+              <td>反向代理到子路径时可选设置。</td>
+            </tr>
+            <tr>
+              <td><code>AIR2MI_ACCESS_TOKEN</code></td>
+              <td>空</td>
+              <td>可选 API 访问密钥（需携带请求头 <code>X-Air2Mi-Host-Key</code>）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="guide-card">
+        <h2>多网卡 / 主路由与升级维护</h2>
+        <ul class="guide-list">
+          <li><strong>软路由 / iStoreOS（含 <code>br-lan</code>）</strong>：默认自动探测音箱所在的局域网网段；如开机时音箱离线或有多张网卡，可设置 <code>AIR2MI_BIND=192.168.8.1</code>，或在管理页「设置 → 网络绑定」中选择对应网卡。</li>
+          <li><strong>复用宿主机 Avahi（可选）</strong>：同时挂载 <code>/run/dbus/system_bus_socket</code> 和 <code>/run/avahi-daemon/socket</code> 即可。</li>
+          <li><strong>更新镜像（配置不丢失）</strong>：Docker Compose 执行 <code>docker compose pull &amp;&amp; docker compose up -d</code>；CLI 删除旧容器后重新执行上述 <code>docker run</code>（保持 <code>/data</code> 挂载路径不变）。</li>
+          <li><strong>查看日志</strong>：执行 <code>docker logs -f air2mi</code>。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-legal" style="margin-top:0">
+      <span>© 2026 Air2Mi</span>
+      <span class="footer-legal-links">
+        <a href="../">首页</a>
+        <a href="../downloads/">版本列表</a>
+        <a href="https://github.com/youyoudezhuzhu/Air2Mi-Release/issues">反馈问题</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.code-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        const text = el.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+        }
+        const prev = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
