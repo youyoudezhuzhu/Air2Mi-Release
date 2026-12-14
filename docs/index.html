@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f7">
   <title>Air2Mi — 让 AirPlay 连通家里的小爱</title>
-  <meta name="description" content="Air2Mi 将 iPhone、iPad、Mac 的 AirPlay 2 音频低延迟桥接到局域网小米妙播音箱。支持飞牛 fnOS、Android、Windows 三端，多音箱同步播放、每台独立音量、自动读取米家真实名称。">
+  <meta name="description" content="Air2Mi 将 iPhone、iPad、Mac 的 AirPlay 2 音频低延迟桥接到局域网小米妙播音箱。支持飞牛 fnOS、Docker、Android、Windows 四端，多音箱同步播放、每台独立音量、自动读取米家真实名称。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Air2Mi">
   <meta property="og:title" content="Air2Mi — 让 AirPlay 连通家里的小爱">
-  <meta property="og:description" content="iPhone / iPad / Mac 原生隔空播放直连小爱音箱。多房间共享时间轴同步、每台独立音量、150ms 低延迟，支持飞牛 fnOS、Android 与 Windows。">
+  <meta property="og:description" content="iPhone / iPad / Mac 原生隔空播放直连小爱音箱。多房间共享时间轴同步、每台独立音量、150ms 低延迟，支持飞牛 fnOS、Docker（amd64/arm64）、Android 与 Windows。">
   <meta property="og:url" content="https://air2mi.yiling.win/">
   <meta property="og:image" content="https://air2mi.yiling.win/assets/icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://air2mi.yiling.win/">
   <link rel="icon" href="assets/icon.png?v=20261213b">
-  <link rel="stylesheet" href="assets/site.css?v=20261213c">
+  <link rel="stylesheet" href="assets/site.css?v=20261214a">
   <script src="assets/site.js?v=20261213c" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
   <main id="main">
     <section class="hero">
       <div class="hero-copy">
-        <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-version>飞牛 fnOS · Android · Windows 三端合一</span></div>
+        <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-version>飞牛 fnOS · Docker · Android · Windows 四端合一</span></div>
         <h1>让 AirPlay<br><span>连通家里的小爱。</span></h1>
         <p class="hero-lead">打开 iPhone、iPad 或 Mac 的系统「隔空播放」，直接勾选客厅、书房、厨房和卧室的小爱音箱。多台同步发声、独立调音量、音画低延迟，全程只在局域网内完成。</p>
         <div class="hero-actions">
@@ -193,9 +193,9 @@
 
           <article class="feature-card">
             <span class="feature-icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
-            <h3>单包一体，三端通用</h3>
-            <p>不再拆分内核与应用层：飞牛 fnOS 单个 FPK、Android 单个 APK、Windows 便携 ZIP，全部内置原生接收器与编解码负载。</p>
-            <span class="feature-tag">fnOS · Android · Windows</span>
+            <h3>单包一体，四端通用</h3>
+            <p>不再拆分内核与应用层：飞牛 fnOS 单个 FPK、Docker 双架构镜像（amd64 / arm64）、Android 单个 APK、Windows 便携 ZIP，全部内置原生接收器与编解码负载。</p>
+            <span class="feature-tag">fnOS · Docker · Android · Windows</span>
           </article>
 
           <article class="feature-card teal">
@@ -214,7 +214,7 @@
           <div class="screens-copy">
             <span class="section-eyebrow">Real Interface</span>
             <h2 id="screens-title">简洁直观，<br>全屋状态一目了然。</h2>
-            <p class="screens-desc">飞牛 fnOS、Android 与 Windows 共用同一套现代化管理控制台，打开即可查看多音箱播放状态、实时延迟与设备配置。</p>
+            <p class="screens-desc">飞牛 fnOS、Docker、Android 与 Windows 共用同一套现代化管理控制台，打开即可查看多音箱播放状态、实时延迟与设备配置。</p>
 
             <div class="screen-tabs" role="tablist" aria-label="实际界面预览" aria-orientation="vertical">
               <button class="screen-tab" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="screen-panel" data-screen="overview">
@@ -280,6 +280,20 @@
 
             <article class="dl-card">
               <div class="dl-card-top">
+                <span class="dl-card-title"><svg aria-hidden="true"><use href="#i-server"/></svg>Docker</span>
+                <span class="dl-ext">amd64 / arm64</span>
+              </div>
+              <p>适配软路由、iStoreOS、群晖 / 绿联 / 极空间 NAS 与 Linux 服务器，使用 host 网络模式即可常驻运行。</p>
+              <div class="dl-meta-line">youyoudezhuzhu/air2mi-release:latest（测试版 :beta）</div>
+              <a class="button dl-btn" href="https://hub.docker.com/r/youyoudezhuzhu/air2mi-release" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                前往 Docker Hub 部署
+              </a>
+              <a class="dl-alt-link" href="#faq">查看 host 模式与多网卡说明</a>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-card-top">
                 <span class="dl-card-title"><svg aria-hidden="true"><use href="#i-phone"/></svg>Android</span>
                 <span class="dl-ext">.apk</span>
               </div>
@@ -336,14 +350,14 @@
           <div class="plus-copy">
             <span class="plus-eyebrow">Air2Mi 账号与 Plus</span>
             <h2 id="plus-title">一个账号，全端通用。</h2>
-            <p>免费版开箱即用，支持最多 2 个 AirPlay 实例；登录账号并开通 Air2Mi Plus 永久授权后，可解锁不限数量实例，并在飞牛 fnOS、Android 与 Windows 间多设备通用。</p>
+            <p>免费版开箱即用，支持最多 2 个 AirPlay 实例；登录账号并开通 Air2Mi Plus 永久授权后，可解锁不限数量实例，并在飞牛 fnOS、Docker、Android 与 Windows 间多设备通用。</p>
             <p class="plus-note">无需登录小米账号，账号仅用于管理你的 Air2Mi 授权与购买记录。</p>
           </div>
           <div class="plus-side">
             <ul class="plus-benefits">
               <li>不限 AirPlay 实例数量</li>
               <li>一次买断，永久授权</li>
-              <li>三端通用，不限设备数</li>
+              <li>四端通用，不限设备数</li>
               <li>支持离线验签稳定运行</li>
             </ul>
             <a class="button plus-cta" href="plus/">
@@ -380,6 +394,10 @@
           <details>
             <summary>多台音箱同时播放时，可以单独调某一台的音量吗？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>可以。iOS 控制中心点开隔空播放列表后，每台小爱音箱都有独立的音量滑杆，直接控制音箱真实硬件音量；在音箱上手动按加减键或语音调音量时，手机端滑杆也会同步更新。</p>
+          </details>
+          <details>
+            <summary>Docker 版如何部署？多网卡 / 主路由怎么选网卡？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>请使用 <code>--network host</code> 模式拉取 <code>youyoudezhuzhu/air2mi-release:latest</code>（测试版标签为 <code>:beta</code>），挂载 <code>/data</code> 目录并访问宿主机 <code>8688</code> 端口。在软路由、iStoreOS 或多网卡环境下，程序默认自动探测音箱所在局域网（含 <code>br-lan</code>），也支持在环境变量设置 <code>AIR2MI_BIND</code>（兼容 <code>AIR2MI_BIND_IP</code>）或在管理页「设置 → 网络绑定」中手动指定网卡。</p>
           </details>
           <details>
             <summary>需要登录小米账号，或者连接公网服务器吗？<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>

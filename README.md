@@ -2,7 +2,7 @@
 
 > **让 Apple 隔空播放（AirPlay 2），直达全屋小爱音箱。**
 
-- 宣传主页与三端下载：https://youyoudezhuzhu.github.io/Air2Mi-Release/
+- 宣传主页与四端下载：https://youyoudezhuzhu.github.io/Air2Mi-Release/
 - 历史版本与安装包：https://github.com/youyoudezhuzhu/Air2Mi-Release/releases
 - 问题反馈：https://github.com/youyoudezhuzhu/Air2Mi-Release/issues
 - 问题反馈群（QQ）：975129209
@@ -12,6 +12,7 @@
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
 | 飞牛 fnOS (x86_64) | `.fpk` | 原生应用，内置引擎与 Web 控制台，推荐家庭 24 小时常驻 |
+| Docker (amd64 / arm64) | `youyoudezhuzhu/air2mi-release:latest` | 适配软路由 / iStoreOS / 各品牌 NAS / Linux 服务器，使用 `--network host` 部署（测试版 `:beta`） |
 | Android 10+ (arm64-v8a) | `.apk` | 单文件内置引擎，闲置安卓手机 / 平板 / 电视盒免 Root 运行 |
 | Windows 10/11 (x64) | `.zip` | 绿色便携包，解压即用 |
 
