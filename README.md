@@ -42,9 +42,9 @@ Docker 版是独立的跨平台发行版，支持 `linux/amd64` 与 `linux/arm64
 
 | 标签 | 说明 | 当前指向 |
 | --- | --- | --- |
-| `latest` | 最新稳定版（正式版发布后自动同步） | `0.0.8` |
+| `latest` | 最新稳定版（正式版发布后自动同步） | `0.0.9` |
 | `beta` | 最新测试版（实时同步最新测试构建） | `0.0.8a2` |
-| `<版本号>` | 固定版本标签，永久保留（如 `0.0.8`、`0.0.8a2`） | 对应具体构建 |
+| `<版本号>` | 固定版本标签，永久保留（如 `0.0.9`、`0.0.8a2`） | 对应具体构建 |
 
 ### 方式一：Docker Compose（推荐）
 
@@ -53,7 +53,7 @@ Docker 版是独立的跨平台发行版，支持 `linux/amd64` 与 `linux/arm64
 ```yaml
 services:
   air2mi:
-    # 稳定版使用 :latest，想尝鲜测试版可改为 :beta，或锁定具体版本号如 :0.0.8
+    # 稳定版使用 :latest，想尝鲜测试版可改为 :beta，或锁定具体版本号如 :0.0.9
     image: youyoudezhuzhu/air2mi-release:latest
     container_name: air2mi
     # 必须使用 host 网络模式，否则无法进行 mDNS AirPlay 广播与小米音箱局域网发现
