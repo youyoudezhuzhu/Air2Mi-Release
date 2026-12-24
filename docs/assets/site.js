@@ -115,8 +115,13 @@ function formatSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function needsGithubPrimary(name) {
+  const lower = (name || '').toLowerCase();
+  return lower.endsWith('.fpk') || lower.endsWith('.apk');
+}
+
 function preferGithubDownload(key, item) {
-  return key.startsWith('fnos') && item?.url_alt?.includes('github.com') && item?.url;
+  return Boolean(needsGithubPrimary(item?.name) && item?.url_alt?.includes('github.com') && item?.url);
 }
 
 function altDownloadLabel(url) {
@@ -303,7 +308,7 @@ async function loadAllReleases() {
       }
       const assetsHtml = (rel.assets || []).map((a) => {
         const gUrl = giteeByName[a.name];
-        const preferGithub = a.name.toLowerCase().endsWith('.fpk') && gUrl;
+        const preferGithub = Boolean(gUrl && needsGithubPrimary(a.name));
         const primaryUrl = preferGithub ? a.browser_download_url : (gUrl || a.browser_download_url);
         const alternateUrl = preferGithub ? gUrl : (gUrl ? a.browser_download_url : '');
         const altLabel = alternateUrl?.includes('github.com') ? 'GitHub 备用' : 'Gitee 备用';
