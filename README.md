@@ -18,16 +18,16 @@ Air2Mi 是一款局域网内运行的第三方音频桥接工具：把 iPhone / 
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| 飞牛 fnOS（x86_64） | `.fpk` | 原生应用，内置引擎与 Web 控制台，推荐家庭 24 小时常驻 |
+| 飞牛 fnOS（x86_64 / ARM64） | `.fpk` | 原生应用，内置引擎与 Web 控制台，按 NAS 架构选择对应安装包，推荐家庭 24 小时常驻 |
 | Docker（amd64 / arm64） | `youyoudezhuzhu/air2mi-release:latest` | 适配软路由 / iStoreOS / 各品牌 NAS / Linux 服务器，必须使用 `--network host` 部署（测试版 `:beta`） |
 | Android 10+（arm64-v8a） | `.apk` | 单文件内置引擎，闲置安卓手机 / 平板 / 电视盒免 Root 运行 |
 | Windows 10/11（x64） | `.zip` | 绿色便携包，自带桌面窗口与系统托盘，解压即用 |
 
-每个 Release 的三端安装包均附有 `SHA256SUMS` 校验清单，下载后可用于核对文件完整性。
+每个 Release 的各平台安装包均附有 `SHA256SUMS` 校验清单，下载后可用于核对文件完整性。
 
 ## 各平台安装
 
-- **飞牛 fnOS**：在飞牛应用中心选择「手动安装」，上传 `Air2Mi-<版本>-fnos-x86.fpk`，按向导完成安装。
+- **飞牛 fnOS**：在飞牛应用中心选择「手动安装」，x86_64 设备上传 `Air2Mi-<版本>-fnos-x86.fpk`，ARM64 设备上传 `Air2Mi-<版本>-fnos-arm64.fpk`，按向导完成安装。
 - **Android**：安装 `Air2Mi-<版本>-android-arm64.apk`（Android 10 及以上、arm64-v8a），打开后按界面引导配置。
 - **Windows**：将 `Air2Mi-<版本>-windows-x64.zip` 解压到任意目录，运行 `Air2Mi.exe`；管理页面地址为 `http://127.0.0.1:18080/`。首次启动时请在 Windows 防火墙弹窗中允许专用网络。
 - **Docker**：见下方 [Docker 部署](#docker-部署)。
@@ -141,7 +141,7 @@ docker compose pull && docker compose up -d
 ## 发布新版本流程
 
 1. 在本仓库创建新的 GitHub Release（例如 `v0.0.4`，测试版勾选 *Pre-release*）；
-2. 上传三端成品安装包（`.fpk`、`.apk`、`.zip`）以及 `SHA256SUMS`；
+2. 上传各平台成品安装包（飞牛 x86 / ARM64 `.fpk`、Android `.apk`、Windows `.zip`）以及 `SHA256SUMS`；
 3. 发布后，`.github/workflows/deploy-pages.yml` 会自动生成 `docs/dl/stable.json` / `docs/dl/test.json` 并重新部署 GitHub Pages，宣传页上的版本号、下载按钮、更新日志和 SHA-256 校验值将自动同步更新。
 
 ## 问题反馈

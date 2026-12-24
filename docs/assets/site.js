@@ -107,6 +107,7 @@ const copyChecksumBtn = document.querySelector('#copy-checksum');
 const releaseNotesBox = document.querySelector('#release-notes-box');
 const releaseNotesText = document.querySelector('#release-notes-text');
 const downloadStatus = document.querySelector('#download-status');
+const assetKeys = ['fnos', 'fnos_arm64', 'android', 'windows'];
 let checksumText = '';
 
 function formatSize(bytes) {
@@ -120,7 +121,7 @@ function applyRelease(info) {
     el.textContent = `v${info.version.replace(/^v/i, '')}${info.prerelease ? ' · 测试版' : ' · 稳定版'}`;
   });
   const map = info.assets || {};
-  for (const key of ['fnos', 'android', 'windows']) {
+  for (const key of assetKeys) {
     const item = map[key];
     document.querySelectorAll(`[data-dl="${key}"]`).forEach((a) => {
       if (item && item.url) a.href = item.url;
@@ -153,10 +154,15 @@ function classifyAssets(assets) {
     const url = a.browser_download_url || a.url || '';
     if (!url) continue;
     const lower = name.toLowerCase();
-    if (lower.endsWith('.fpk') && !out.fnos) out.fnos = { name, url, size: a.size, sha256: a.sha256 };
-    else if (lower.endsWith('.apk') && !out.android) out.android = { name, url, size: a.size, sha256: a.sha256 };
-    else if (lower.endsWith('.zip') && lower.includes('win') && !out.windows) out.windows = { name, url, size: a.size, sha256: a.sha256 };
-    else if (lower.endsWith('.zip') && !out.windows) out.windows = { name, url, size: a.size, sha256: a.sha256 };
+    let key = '';
+    if (lower.endsWith('.fpk')) {
+      key = (lower.includes('arm64') || lower.includes('aarch64')) ? 'fnos_arm64' : 'fnos';
+    } else if (lower.endsWith('.apk')) {
+      key = 'android';
+    } else if (lower.endsWith('.zip')) {
+      key = 'windows';
+    }
+    if (key && !out[key]) out[key] = { name, url, size: a.size, sha256: a.sha256 };
   }
   return out;
 }
@@ -168,7 +174,7 @@ async function loadRelease() {
       const data = await res.json();
       if (data && data.published === true && data.version_name) {
         const lines = [];
-        for (const key of ['fnos', 'android', 'windows']) {
+        for (const key of assetKeys) {
           const item = data.assets?.[key];
           if (item?.sha256 && item?.name) lines.push(`${item.sha256}  ${item.name}`);
         }
@@ -230,7 +236,7 @@ async function loadAllReleases() {
   const renderLatestFromManifest = () => {
     if (!giteeLatest) return false;
     const dateStr = giteeLatest.published_at ? new Date(giteeLatest.published_at).toLocaleDateString('zh-CN') : '';
-    const assetsHtml = ['fnos', 'android', 'windows'].map((key) => {
+    const assetsHtml = assetKeys.map((key) => {
       const a = giteeLatest.assets?.[key];
       if (!a?.url) return '';
       return `<a class="asset-link" href="${a.url}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>` +
@@ -273,7 +279,7 @@ async function loadAllReleases() {
       const isGiteeLatest = giteeLatest && rel.tag_name === giteeLatest.tag_name;
       const giteeByName = {};
       if (isGiteeLatest) {
-        for (const key of ['fnos', 'android', 'windows']) {
+        for (const key of assetKeys) {
           const item = giteeLatest.assets?.[key];
           if (item?.name && item?.url) giteeByName[item.name] = item.url;
         }

@@ -106,8 +106,12 @@ jobs:
                       continue
                   low = name.lower()
                   key = None
-                  if low.endswith(".fpk") and "fnos" not in assets:
-                      key = "fnos"
+                  if low.endswith(".fpk"):
+                      if "arm64" in low or "aarch64" in low:
+                          if "fnos_arm64" not in assets:
+                              key = "fnos_arm64"
+                      elif "fnos" not in assets:
+                          key = "fnos"
                   elif low.endswith(".apk") and "android" not in assets:
                       key = "android"
                   elif low.endswith(".zip") and "win" in low and "windows" not in assets:
