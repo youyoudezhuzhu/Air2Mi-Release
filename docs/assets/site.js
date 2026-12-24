@@ -115,6 +115,14 @@ function formatSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function preferGithubDownload(key, item) {
+  return key.startsWith('fnos') && item?.url_alt?.includes('github.com') && item?.url;
+}
+
+function altDownloadLabel(url) {
+  return url && url.includes('github.com') ? 'GitHub 备用下载' : 'Gitee 备用下载';
+}
+
 function applyRelease(info) {
   if (!info || !info.version) return;
   document.querySelectorAll('[data-version]').forEach((el) => {
@@ -123,12 +131,17 @@ function applyRelease(info) {
   const map = info.assets || {};
   for (const key of assetKeys) {
     const item = map[key];
+    const swap = preferGithubDownload(key, item);
+    const primary = swap ? item.url_alt : item?.url;
+    const alternate = swap ? item.url : (item?.url_alt || (item?.url && item.url.includes('github.com') ? item.url : ''));
     document.querySelectorAll(`[data-dl="${key}"]`).forEach((a) => {
-      if (item && item.url) a.href = item.url;
+      if (primary) a.href = primary;
     });
     document.querySelectorAll(`[data-dl-alt="${key}"]`).forEach((a) => {
-      const alt = item?.url_alt || (item?.url && item.url.includes('github.com') ? item.url : '');
-      if (alt) a.href = alt;
+      if (alternate) {
+        a.href = alternate;
+        a.textContent = altDownloadLabel(alternate);
+      }
     });
     const meta = document.querySelector(`[data-dl-meta="${key}"]`);
     if (meta && item) {
@@ -239,8 +252,12 @@ async function loadAllReleases() {
     const assetsHtml = assetKeys.map((key) => {
       const a = giteeLatest.assets?.[key];
       if (!a?.url) return '';
-      return `<a class="asset-link" href="${a.url}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>` +
-        (a.url_alt ? `<a class="asset-link" href="${a.url_alt}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
+      const swap = preferGithubDownload(key, a);
+      const primary = swap ? a.url_alt : a.url;
+      const alternate = swap ? a.url : a.url_alt;
+      const altLabel = alternate?.includes('github.com') ? 'GitHub 备用' : 'Gitee 备用';
+      return `<a class="asset-link" href="${primary}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>` +
+        (alternate ? `<a class="asset-link" href="${alternate}"><span>${a.name}（${altLabel}）</span><small>${formatSize(a.size)}</small></a>` : '');
     }).join('');
     releaseListEl.innerHTML = `
       <article class="release-item">
@@ -286,10 +303,13 @@ async function loadAllReleases() {
       }
       const assetsHtml = (rel.assets || []).map((a) => {
         const gUrl = giteeByName[a.name];
-        const primaryUrl = gUrl || a.browser_download_url;
+        const preferGithub = a.name.toLowerCase().endsWith('.fpk') && gUrl;
+        const primaryUrl = preferGithub ? a.browser_download_url : (gUrl || a.browser_download_url);
+        const alternateUrl = preferGithub ? gUrl : (gUrl ? a.browser_download_url : '');
+        const altLabel = alternateUrl?.includes('github.com') ? 'GitHub 备用' : 'Gitee 备用';
         const primaryLabel = a.name;
         return `<a class="asset-link" href="${primaryUrl}"><span>${primaryLabel}</span><small>${formatSize(a.size)}</small></a>` +
-          (gUrl ? `<a class="asset-link" href="${a.browser_download_url}"><span>${a.name}（GitHub 备用）</span><small>${formatSize(a.size)}</small></a>` : '');
+          (alternateUrl ? `<a class="asset-link" href="${alternateUrl}"><span>${a.name}（${altLabel}）</span><small>${formatSize(a.size)}</small></a>` : '');
       }).join('');
       card.innerHTML = `
         <div class="release-item-head">
