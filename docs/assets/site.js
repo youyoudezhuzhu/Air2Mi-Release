@@ -115,15 +115,6 @@ function formatSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function needsGithubPrimary(name) {
-  const lower = (name || '').toLowerCase();
-  return lower.endsWith('.fpk') || lower.endsWith('.apk');
-}
-
-function preferGithubDownload(key, item) {
-  return Boolean(needsGithubPrimary(item?.name) && item?.url_alt?.includes('github.com') && item?.url);
-}
-
 function altDownloadLabel(url) {
   return url && url.includes('github.com') ? 'GitHub 备用下载' : 'Gitee 备用下载';
 }
@@ -136,9 +127,8 @@ function applyRelease(info) {
   const map = info.assets || {};
   for (const key of assetKeys) {
     const item = map[key];
-    const swap = preferGithubDownload(key, item);
-    const primary = swap ? item.url_alt : item?.url;
-    const alternate = swap ? item.url : (item?.url_alt || (item?.url && item.url.includes('github.com') ? item.url : ''));
+    const primary = item?.url;
+    const alternate = item?.url_alt || (item?.url && item.url.includes('github.com') ? item.url : '');
     document.querySelectorAll(`[data-dl="${key}"]`).forEach((a) => {
       if (primary) a.href = primary;
     });
@@ -257,9 +247,8 @@ async function loadAllReleases() {
     const assetsHtml = assetKeys.map((key) => {
       const a = giteeLatest.assets?.[key];
       if (!a?.url) return '';
-      const swap = preferGithubDownload(key, a);
-      const primary = swap ? a.url_alt : a.url;
-      const alternate = swap ? a.url : a.url_alt;
+      const primary = a.url;
+      const alternate = a.url_alt;
       const altLabel = alternate?.includes('github.com') ? 'GitHub 备用' : 'Gitee 备用';
       return `<a class="asset-link" href="${primary}"><span>${a.name}</span><small>${formatSize(a.size)}</small></a>` +
         (alternate ? `<a class="asset-link" href="${alternate}"><span>${a.name}（${altLabel}）</span><small>${formatSize(a.size)}</small></a>` : '');
@@ -308,9 +297,8 @@ async function loadAllReleases() {
       }
       const assetsHtml = (rel.assets || []).map((a) => {
         const gUrl = giteeByName[a.name];
-        const preferGithub = Boolean(gUrl && needsGithubPrimary(a.name));
-        const primaryUrl = preferGithub ? a.browser_download_url : (gUrl || a.browser_download_url);
-        const alternateUrl = preferGithub ? gUrl : (gUrl ? a.browser_download_url : '');
+        const primaryUrl = gUrl || a.browser_download_url;
+        const alternateUrl = gUrl ? a.browser_download_url : '';
         const altLabel = alternateUrl?.includes('github.com') ? 'GitHub 备用' : 'Gitee 备用';
         const primaryLabel = a.name;
         return `<a class="asset-link" href="${primaryUrl}"><span>${primaryLabel}</span><small>${formatSize(a.size)}</small></a>` +
