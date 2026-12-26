@@ -9,7 +9,7 @@ Air2Mi 是一款局域网内运行的第三方音频桥接工具：把 iPhone / 
 | 入口 | 地址 |
 | --- | --- |
 | 宣传主页与四端下载 | https://air2mi.yiling.win/ （备用：https://youyoudezhuzhu.github.io/Air2Mi-Release/） |
-| 历史版本与安装包 | https://github.com/youyoudezhuzhu/Air2Mi-Release/releases |
+| 当前版本与安装包 | https://github.com/youyoudezhuzhu/Air2Mi-Release/releases |
 | Docker 镜像（Docker Hub） | https://hub.docker.com/r/youyoudezhuzhu/air2mi-release |
 | 问题反馈（GitHub Issues） | https://github.com/youyoudezhuzhu/Air2Mi-Release/issues |
 | 问题反馈群（QQ） | 975129209 |
