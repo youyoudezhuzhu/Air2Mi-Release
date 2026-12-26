@@ -19,7 +19,7 @@ Air2Mi 是一款局域网内运行的第三方音频桥接工具：把 iPhone / 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
 | 飞牛 fnOS（x86_64 / ARM64） | `.fpk` | 原生应用，内置引擎与 Web 控制台，按 NAS 架构选择对应安装包，推荐家庭 24 小时常驻 |
-| Docker（amd64 / arm64） | `youyoudezhuzhu/air2mi-release:latest` | 适配软路由 / iStoreOS / 各品牌 NAS / Linux 服务器，必须使用 `--network host` 部署（测试版 `:beta`） |
+| Docker（amd64 / arm64） | `youyoudezhuzhu/air2mi-release:latest` | 适配软路由 / iStoreOS / 各品牌 NAS / Linux 服务器，必须使用 `--network host` 部署 |
 | Android 10+（arm64-v8a） | `.apk` | 单文件内置引擎，闲置安卓手机 / 平板 / 电视盒免 Root 运行 |
 | Windows 10/11（x64） | `.zip` | 绿色便携包，自带桌面窗口与系统托盘，解压即用 |
 
@@ -42,9 +42,8 @@ Docker 版是独立的跨平台发行版，支持 `linux/amd64` 与 `linux/arm64
 
 | 标签 | 说明 | 当前指向 |
 | --- | --- | --- |
-| `latest` | 最新稳定版（正式版发布后自动同步） | `0.1.0` |
-| `beta` | 最新测试版（实时同步最新测试构建） | `0.0.9a2` |
-| `<版本号>` | 固定版本标签，永久保留（如 `0.1.0`、`0.0.9a2`） | 对应具体构建 |
+| `latest` | 最新稳定版（正式版发布后自动同步） | `0.1.3` |
+| `<版本号>` | 固定版本标签 | `0.1.3` |
 
 ### 方式一：Docker Compose（推荐）
 
@@ -53,7 +52,7 @@ Docker 版是独立的跨平台发行版，支持 `linux/amd64` 与 `linux/arm64
 ```yaml
 services:
   air2mi:
-    # 稳定版使用 :latest，想尝鲜测试版可改为 :beta，或锁定具体版本号如 :0.1.0
+    # 稳定版使用 :latest，也可锁定具体版本号如 :0.1.3
     image: youyoudezhuzhu/air2mi-release:latest
     container_name: air2mi
     # 必须使用 host 网络模式，否则无法进行 mDNS AirPlay 广播与小米音箱局域网发现
